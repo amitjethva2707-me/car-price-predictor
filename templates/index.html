@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Car Price Predictor</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Welcome to Car Price Predictor</h1>
+
+        <p class="description">
+            This app predicts the price of a car you want to sell.
+            Try filling the details below:
+        </p>
+
+        <form action="/predict" method="POST">
+
+            <label>Select the company:</label>
+            <select name="company" required>
+                <option value="Datsun">Datsun</option>
+                <option value="Maruti">Maruti</option>
+                <option value="Hyundai">Hyundai</option>
+                <option value="Honda">Honda</option>
+                <option value="Toyota">Toyota</option>
+            </select>
+
+            <label>Select the model:</label>
+            <select name="name" required>
+                <option value="Datsun Go Plus">Datsun Go Plus</option>
+                <option value="Datsun Go">Datsun Go</option>
+                <option value="Maruti Swift">Maruti Swift</option>
+                <option value="Hyundai i20">Hyundai i20</option>
+            </select>
+
+            <label>Select Year of Purchase:</label>
+            <select name="year" required>
+                {% for year in range(2000, 2027) %}
+                    <option value="{{ year }}">{{ year }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Select the Fuel Type:</label>
+            <select name="fuel_type" required>
+                <option value="Petrol">Petrol</option>
+                <option value="Diesel">Diesel</option>
+                <option value="CNG">CNG</option>
+                <option value="LPG">LPG</option>
+            </select>
+
+            <label>
+                Enter the Number of Kilometres that the car has travelled:
+            </label>
+
+            <input
+                type="number"
+                name="kms_driven"
+                placeholder="Enter kilometres"
+                min="0"
+                required
+            >
+
+            <button type="submit">Predict Price</button>
+
+        </form>
+
+        {% if prediction_text %}
+            <div class="result">
+                {{ prediction_text }}
+            </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
